@@ -1,0 +1,8 @@
+# vflow v2: SNIPPET ONLY. `vflow` never reads or writes your OMP config or model files.
+# Merge by hand into your OMP user config. Replace the model with one that is NOT a fast tier
+# and is at least as strong as your worker model, at high effort.
+modelRoles:
+  review: <provider>/<strong-model>:high      # example intent: a gpt-6.2 family model (see profiles/example-profile.json)
+task:
+  agentModelOverrides:
+    vflow-reviewer: "@review"

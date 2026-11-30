@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "roles": {
+    "owner": "the Owner",
+    "engineer": "the Engineer",
+    "reviewer": "the Reviewer"
+  },
+  "paths": {
+    "docs": "docs/",
+    "plans": ".claude/plans/",
+    "reviews": ".claude/reviews/",
+    "audit": ".claude/audit/"
+  },
+  "limits": {
+    "t1_max_changed_lines": 50,
+    "max_fix_loops": 3
+  },
+  "review": {
+    "context_policy": "artifacts-only",
+    "min_effort": "high",
+    "forbidden_model_classes": [
+      "fast"
+    ],
+    "model_rank": [
+      "haiku",
+      "sonnet",
+      "opus"
+    ],
+    "effort_rank": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "harness": {
+      "claude": {
+        "agent": "vflow-reviewer",
+        "model": "opus",
+        "effort": "high",
+        "builtin": "/code-review high"
+      },
+      "codex": {
+        "command": "codex exec -s read-only",
+        "model": "",
+        "effort": "high"
+      },
+      "omp": {
+        "agent": "vflow-reviewer",
+        "model_role": "@review",
+        "effort": "high"
+      },
+      "cursor": {
+        "command": "/interrogate",
+        "model": "",
+        "effort": "high"
+      }
+    },
+    "gpt62_model_rank": [
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ]
+  },
+  "targets": {
+    "claude": true,
+    "codex": true,
+    "omp": true,
+    "git": true
+  },
+  "instructions": {
+    "claude": true,
+    "codex": true,
+    "omp": true
+  },
+  "enforce": {
+    "secret_guard": true,
+    "network_ask": true,
+    "claude_permissions": true,
+    "claude_guard_hook": true,
+    "codex_forbidden_rules": true,
+    "git_pre_push": true,
+    "omp_sticky_rules": true
+  },
+  "options": {
+    "release_decision_codex": "forbidden",
+    "release_decision_claude": "ask",
+    "guard_fail_mode": "open",
+    "git_hooks_scope": "repo",
+    "git_repos": [],
+    "codex_sandbox_network_off": false,
+    "extra_release_commands": [],
+    "extra_secret_globs": []
+  }
+}

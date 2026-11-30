@@ -1,0 +1,11 @@
+#!/bin/sh
+# vflow v2 managed hook: staged-secret scan (SOP rule 7).
+bad_files=$(git diff --cached --name-only --diff-filter=ACM | grep -E '(^|/)(\.env(\..*)?|\.dev\.vars|id_rsa.*|id_ed25519.*|auth\.json|credentials.*|.*\.pem|.*\.key)$' | grep -v -E '\.(example|sample|template)$')
+if [ -n "$bad_files" ]; then
+  echo "SOP: staged file(s) look like secrets:" >&2; echo "$bad_files" >&2
+  echo "Unstage them (git restore --staged <file>) or ask the Owner." >&2; exit 1
+fi
+if git diff --cached -U0 | grep -E '^\+' | grep -v '^+++' | grep -E -q '(-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9]{32,}|xox[baprs]-[A-Za-z0-9-]{10,})'; then
+  echo "SOP: staged diff contains something that looks like a secret/token. Remove it." >&2; exit 1
+fi
+exit 0

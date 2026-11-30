@@ -1,0 +1,30 @@
+{
+  "name": "vflow",
+  "version": "2.0.0",
+  "description": "Blueprint-first engineering process: approval gates, independent fresh-context review, QA with a fix-loop cap, release gate.",
+  "author": {
+    "name": "Lux Veritas Aeternum"
+  },
+  "license": "MIT",
+  "keywords": [
+    "sop",
+    "review",
+    "process",
+    "guardrails"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "vflow",
+    "shortDescription": "Blueprint, review, QA and release gates",
+    "longDescription": "Skills and templates for blueprint-first engineering, independent review, and QA. Use the vflow CLI to configure enforcement separately.",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Instructions"
+    ],
+    "defaultPrompt": [
+      "Start a vflow blueprint for this task.",
+      "Run the independent vflow review for this diff.",
+      "Run the vflow QA gates."
+    ]
+  }
+}

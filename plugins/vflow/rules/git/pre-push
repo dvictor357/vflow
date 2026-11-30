@@ -1,0 +1,14 @@
+#!/bin/sh
+# vflow v2 managed hook: pre-push gate (SOP rule 6).
+# Require interactive Owner confirmation on a real terminal. No terminal = refuse.
+# probe in a subshell: a failed `exec` redirection would kill a POSIX sh outright
+if ! ( : </dev/tty ) 2>/dev/null; then
+  echo "SOP: push needs the Owner's approval at a terminal. Refusing (no terminal)." >&2
+  exit 1
+fi
+exec 3</dev/tty
+printf 'SOP: Owner approval required. Type "yes" to allow this push: ' > /dev/tty
+read -r answer <&3
+[ "$answer" = "yes" ] && exit 0
+echo "SOP: push refused." >&2
+exit 1

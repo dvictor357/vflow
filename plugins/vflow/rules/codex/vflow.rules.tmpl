@@ -1,0 +1,8 @@
+# vflow v2: managed file. Do not edit; change vflow.config.json and run `vflow apply`.
+# Codex rule precedence: forbidden > prompt > allow. These rules override broader allow rules elsewhere.
+# BEGIN release-gate (feature: enforce.codex_forbidden_rules)
+@@RELEASE@@
+# END release-gate
+# BEGIN network-ask (feature: enforce.network_ask)
+@@NETWORK@@
+# END network-ask

@@ -1,0 +1,24 @@
+{
+  "_comment": "Source lists for bin/vflow.mjs. Syntax: current Claude Code form Bash(cmd *) (space wildcard). Prefix rules do not match reordered forms such as `git -C . push`; the guard hook and git hook cover those.",
+  "release_ask": [
+    "Bash(git push *)", "Bash(git push)",
+    "Bash(gh pr create *)", "Bash(gh pr merge *)", "Bash(gh pr comment *)", "Bash(gh release create *)",
+    "Bash(npm publish *)", "Bash(npm publish)", "Bash(pnpm publish *)", "Bash(yarn npm publish *)",
+    "Bash(wrangler deploy *)", "Bash(wrangler publish *)", "Bash(npx wrangler deploy *)", "Bash(npx wrangler publish *)",
+    "Bash(vercel --prod *)", "Bash(vercel deploy *)"
+  ],
+  "network_ask": [
+    "Bash(curl *)", "Bash(wget *)", "Bash(git clone *)",
+    "Bash(npm install *)", "Bash(npm i *)", "Bash(pnpm add *)", "Bash(pnpm install *)", "Bash(yarn add *)", "Bash(bun add *)", "Bash(bun install *)",
+    "Bash(pip install *)", "Bash(pip3 install *)", "Bash(uv add *)", "Bash(uv pip install *)",
+    "Bash(brew install *)", "Bash(cargo install *)", "Bash(go install *)", "Bash(npx *)"
+  ],
+  "secret_deny": [
+    "Read(./.env)", "Read(./.env.*)", "Read(**/.env)", "Read(**/.env.*)", "Read(**/.dev.vars)",
+    "Read(**/*.pem)", "Read(**/*.key)", "Read(**/id_rsa*)", "Read(**/id_ed25519*)",
+    "Read(~/.ssh/**)", "Read(~/.aws/**)", "Read(~/.config/gcloud/**)",
+    "Read(**/auth.json)", "Read(**/credentials*)", "Read(**/.npmrc)",
+    "Edit(./.env)", "Edit(./.env.*)", "Write(./.env)", "Write(./.env.*)"
+  ],
+  "secret_allow_exceptions_note": "Deny wins over allow, so .env.example cannot be excepted here; ./.env.* also blocks .env.example. Use the guard hook (which excepts .example/.sample/.template) if that matters, and drop ./.env.* from this list."
+}

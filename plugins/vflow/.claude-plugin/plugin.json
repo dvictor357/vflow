@@ -1,0 +1,25 @@
+{
+  "name": "vflow",
+  "displayName": "vflow",
+  "version": "2.0.0",
+  "description": "Blueprint-first engineering process: approval gates, independent fresh-context review, QA with a fix-loop cap, release gate, and toggleable enforcement.",
+  "author": {
+    "name": "Lux Veritas Aeternum"
+  },
+  "homepage": "https://github.com/dvictor357/vflow",
+  "repository": "https://github.com/dvictor357/vflow",
+  "license": "MIT",
+  "keywords": [
+    "sop",
+    "review",
+    "process",
+    "guardrails"
+  ],
+  "skills": [
+    "./skills/"
+  ],
+  "agents": [
+    "./agents/vflow-reviewer.md"
+  ],
+  "hooks": "./hooks/hooks.json"
+}

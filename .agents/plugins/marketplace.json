@@ -1,0 +1,27 @@
+{
+  "name": "vflow",
+  "interface": {
+    "displayName": "vflow"
+  },
+  "plugins": [
+    {
+      "name": "vflow",
+      "version": "2.0.0",
+      "author": {
+        "name": "Lux Veritas Aeternum"
+      },
+      "source": {
+        "source": "local",
+        "path": "./plugins/vflow"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL",
+        "products": [
+          "CODEX"
+        ]
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

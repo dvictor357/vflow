@@ -1,0 +1,27 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "vflow",
+  "owner": {
+    "name": "Lux Veritas Aeternum"
+  },
+  "description": "Agentic Engineering SOP v2 packaged as vflow.",
+  "plugins": [
+    {
+      "name": "vflow",
+      "source": "./plugins/vflow",
+      "description": "Blueprint-first engineering process: approval gates, independent fresh-context review, QA with a fix-loop cap, release gate, and toggleable enforcement.",
+      "version": "2.0.0",
+      "author": {
+        "name": "Lux Veritas Aeternum"
+      },
+      "homepage": "https://github.com/dvictor357/vflow",
+      "license": "MIT",
+      "keywords": [
+        "sop",
+        "review",
+        "process",
+        "guardrails"
+      ]
+    }
+  ]
+}

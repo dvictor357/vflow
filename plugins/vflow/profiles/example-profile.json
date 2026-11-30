@@ -1,0 +1,57 @@
+{
+  "_comment": "EXAMPLE ONLY. This profile is used only when explicitly supplied with --profile.",
+  "roles": {
+    "owner": "the Owner"
+  },
+  "paths": {
+    "plans": ".claude/plans/"
+  },
+  "review": {
+    "harness": {
+      "claude": {
+        "model": "opus",
+        "effort": "high",
+        "builtin": "/code-review high"
+      },
+      "codex": {
+        "model": "gpt-6.2-astra",
+        "effort": "high"
+      },
+      "omp": {
+        "model_role": "@review",
+        "intended_models": [
+          "gpt-6.2-sol",
+          "gpt-6.2-astra"
+        ],
+        "note": "Set modelRoles.review in your OMP config yourself; this tool never reads or writes OMP model/credential files."
+      }
+    }
+  },
+  "targets": {
+    "claude": true,
+    "codex": true,
+    "omp": true,
+    "git": true
+  },
+  "options": {
+    "git_hooks_scope": "repo",
+    "codex_sandbox_network_off": false
+  },
+  "worker_examples": [
+    {
+      "worker": "claude opus medium",
+      "reviewer": "claude opus high"
+    },
+    {
+      "worker": "claude sonnet-5.5 medium",
+      "reviewer": "claude opus-5.5 high"
+    }
+  ],
+  "companions": {
+    "ponytail": {
+      "codex": true,
+      "claude": false,
+      "omp": "unverified"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Engineering SOP v2 guard: asks before release/network commands and denies secret access. Reads vflow.config.json at run time, so toggles take effect without reinstalling.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Grep|Glob|Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/guard.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
