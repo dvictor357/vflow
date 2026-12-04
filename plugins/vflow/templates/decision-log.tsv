@@ -1,1 +1,2 @@
 ts	phase	decision	why	evidence_pointer	result
+<ISO-8601 timestamp>	<phase>	<choice made>	<why this option won>	<artifact path or check output>	<observed outcome or pending verification>

@@ -18,13 +18,13 @@ const USER_CFG = path.join(process.env.XDG_CONFIG_HOME || path.join(HOME, '.conf
 const VERSION = '2.0.0';
 
 const args = process.argv.slice(2);
-const cmd = args[0] && !args[0].startsWith('--') ? args.shift() : 'status';
+const cmd = args[0] && args[0] !== '-h' && !args[0].startsWith('--') ? args.shift() : 'status';
 const valueOptions = new Set(['profile', 'repo', 'blueprint', 'range', 'task', 'tier', 'accept', 'out']);
 const options = new Map();
 const acceptance = [];
 const positional = [];
 for (let i = 0; i < args.length; i++) {
-  const arg = args[i];
+  const arg = args[i] === '-h' ? '--help' : args[i];
   if (!arg.startsWith('--')) {
     positional.push(arg);
     continue;
@@ -530,7 +530,30 @@ function reconcile(cfgOverride) {
   return ops;
 }
 
-switch (cmd) {
+switch (flag('help') ? 'help' : cmd) {
+  case 'help':
+    console.log(`Usage: vflow [command] [options]
+
+Commands:
+  help                     Show this guide (also --help or -h).
+  status                   Show effective toggles and pending changes (default).
+  install                  Preview or apply the configured enforcement.
+  apply                    Alias for install; still previews unless given --apply.
+  enable <feature>         Set a boolean toggle on and reconcile on apply.
+  disable <feature>        Set a boolean toggle off and reconcile on apply.
+  uninstall                Preview or remove CLI-managed enforcement.
+  doctor                   Check Node, plugin registration, and managed files.
+  review-brief             Generate an artifact-only request for an independent reviewer.
+    --blueprint <path> [--range <base..head>] [--tier T1|T2|T3]
+    [--task <name>] [--accept "<command>"]... [--out <file>]
+    Omit --range for blueprint-only review. Without --apply, print to stdout.
+
+Options:
+  --apply                  Authorize writes for a command that supports them.
+  --force                  Allow replacing conflicting regular files on apply.
+  --profile <file>         Load an extra config layer.
+  --repo <path>            Select a Git checkout for hook setup.`);
+    break;
   case 'status': {
     const cfg = config(), st = state(); console.log(`vflow ${VERSION}  home=${HOME}`); console.log('toggles:'); for (const [k, v] of Object.entries(cfg.enforce)) console.log(`  enforce.${k} = ${v}`); for (const [k, v] of Object.entries(cfg.options)) if (typeof v === 'boolean' || typeof v === 'string') console.log(`  options.${k} = ${v}`);
     console.log('state:'); const ops = plan(cfg, st); show(ops); break; }
