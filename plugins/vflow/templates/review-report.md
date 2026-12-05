@@ -1,16 +1,26 @@
 # Review report
-Reviewer model/effort (self-reported): 
-Change reviewed: <range from the request>
-Verdict: approve | approve with changes | request changes | UNVERIFIED (could not run something)
 
-## What the change claims to do (from the blueprint) and scope check
-## What was run (commands and results)
+Reviewer model/effort (self-reported): <model / effort>
+Reviewed artifact: <blueprint path for blueprint-only review, or exact commit range for implementation>
+Verdict: <approve | approve with changes | request changes | UNVERIFIED for checks that could not run>
+
+## Scope and acceptance
+<State the intended outcome and whether the reviewed artifacts match it.>
+
+## Checks run
+<For each command or offline behavior check, give the result and relevant output.>
+
 ## Findings
-<!-- one block per finding -->
+<Use one block per finding, or state that there are no findings.>
+
 ### F1 [must-fix | should-fix | optional] <title>
-- Where: file:line
-- Scenario: <concrete case>
-- Evidence: <quoted line / command output>
-- Suggested fix:
+- Where: <file and line>
+- Scenario: <input, precondition, and observed or inferred consequence>
+- Evidence: <quoted code or command output; label inferences>
+- Suggested fix: <smallest change that protects the invariant>
+
 ## Not checked
-## Blueprint risk assessment: unchanged | changed (why)
+<Name each gap and why; do not treat an unrun check as passing.>
+
+## Blueprint risk assessment
+<Unchanged or changed, with the reason.>

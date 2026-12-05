@@ -51,6 +51,30 @@ snapshot() {
   find "$HOME" "$G/.git/hooks" -type d | sort
 }
 before=$(snapshot)
+mkdir "$T/help-state"
+printf '%s\n' 'invalid ownership fixture' > "$T/help-state/state.json"
+vflow --help > "$T/help"
+grep -q '^Usage: vflow ' "$T/help" || fail 'help did not show CLI usage'
+for command in help status install apply enable disable uninstall doctor review-brief; do
+  grep -Eq "^  $command( <feature>)?[[:space:]]+[^[:space:]]" "$T/help" ||
+    fail "help omitted a description for $command"
+done
+for alias in help -h; do
+  vflow "$alias" > "$T/help-alias"
+  cmp -s "$T/help" "$T/help-alias" || fail "$alias output differed from --help"
+done
+VFLOW_STATE_DIR="$T/help-state" vflow install --apply --help > "$T/help-command"
+cmp -s "$T/help" "$T/help-command" || fail 'command help entered install instead of printing usage'
+grep -qx 'invalid ownership fixture' "$T/help-state/state.json" || fail 'help rewrote ownership state'
+[ ! -e "$T/help-state/writers" ] || fail 'help acquired a write lock'
+[ "$before" = "$(snapshot)" ] || fail 'help changed home or Git hook fixtures'
+for value in --help -h; do
+  vflow review-brief --blueprint blueprint.md --accept "$value" > "$T/help-value"
+  grep -Fqx -- "- \`$value\`" "$T/help-value" || fail "$value was not preserved as an option value"
+done
+echo 'PASS CLI help aliases, descriptions, and write boundary'
+
+before=$(snapshot)
 vflow install | grep -q 'dry run' || fail 'dry-run header'
 vflow apply --repo "$G" >/dev/null
 vflow disable network_ask >/dev/null
