@@ -2,7 +2,7 @@
 
 **Gates beat autonomy.** Victor's Flow is for developers who want coding agents to build without letting them approve their own work. You approve the blueprint. A fresh reviewer checks the diff. The Engineer shows real QA output. Release stays your call.
 
-[See a complete T2 walkthrough](examples/t2-cli-json/README.md) or [run the offline proof](#offline-proof).
+[See a complete fictional T2 walkthrough](examples/t2-cli-json/README.md) or [run the offline proof](#offline-proof).
 
 ## Quickstart
 
