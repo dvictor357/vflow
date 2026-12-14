@@ -22,6 +22,31 @@ codex plugin add vflow@vflow
 
 See [Compatibility](docs/user-guide.md#compatibility) for OMP, Cursor, Grok Bot, and live harness verification limits.
 
+## Claude Code context footprint
+
+**Six skills, one reviewer, and one guard hook add about 354 tokens per session** before you invoke anything. Claude Code loads the rest of each skill or agent when you use it.
+
+| Component | Always-on tokens | Extra tokens per invocation |
+|---|---:|---:|
+| `vflow-mode` | ~70 | ~350 |
+| `vflow-blueprint` | ~40 | ~210 |
+| `vflow-review` | ~60 | ~860 |
+| `vflow-qa` | ~30 | ~260 |
+| `vflow-deploy` | ~50 | ~250 |
+| `vflow-retro` | ~50 | ~140 |
+| `vflow-reviewer` | ~60 | ~370 |
+| `PreToolUse` hook (runs outside the model) | 0 | 0 |
+| **Total if each runs once** | **~354** | **~2,440** |
+
+```text
+Always on   ███░░░░░░░░░░░░░░░░░░░░  13%
+On demand   █████████████████████░░░  87%
+```
+
+The split assumes one invocation of each component. It's a breakdown of plugin context, not a measure of token savings or total task usage. Repeated invocations, model responses, tool output, and separate SOP instructions can add more.
+
+Estimates from Claude Code CLI 2.1.346 for vflow 2.0.0. The CLI rounds individual rows separately. To check your installation, run `claude plugin details vflow@vflow`.
+
 ## First five minutes
 
 1. Start with `/vflow:vflow-mode` in Claude Code or `$vflow:vflow-mode` in Codex. Give it one small task. Ask for a blueprint and stop before code until you approve it.
