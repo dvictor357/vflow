@@ -10,6 +10,10 @@ Start with the [quickstart](../README.md#quickstart). The [nine SOP rules](../pl
 
 Keep lasting designs in `docs/` and working reports under an ignored `.claude/` unless your repo says otherwise. Copy the shipped [templates](../plugins/vflow/templates/). In the decision log, replace the sample row and keep its tab-separated header.
 
+### Shared tracker
+
+For a sprint worked by more than one agent, or a release the next session must see without the chat, follow [vflow-board](../plugins/vflow/skills/vflow-board/SKILL.md). GitHub uses one private Project. GitLab has no Projects equivalent: the same flow is an issue board, milestone, and labels on the repository. Creating or editing either one waits for the Owner. Reading it does not.
+
 ## Enforcement setup
 
 Run CLI commands from the source checkout with Node.js 18+. The CLI uses the current directory for project config.

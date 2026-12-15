@@ -1,4 +1,4 @@
-# vflow 2.0.0
+# vflow 2.1.0
 
 **Gates beat autonomy.** Victor's Flow is for developers who want coding agents to build without letting them approve their own work. You approve the blueprint. A fresh reviewer checks the diff. The Engineer shows real QA output. Release stays your call.
 
@@ -45,7 +45,7 @@ On demand   █████████████████████░�
 
 The split assumes one invocation of each component. It's a breakdown of plugin context, not a measure of token savings or total task usage. Repeated invocations, model responses, tool output, and separate SOP instructions can add more.
 
-Estimates from Claude Code CLI 2.1.346 for vflow 2.0.0. The CLI rounds individual rows separately. To check your installation, run `claude plugin details vflow@vflow`.
+Estimates from Claude Code CLI 2.1.346 for vflow 2.0.0. The CLI rounds individual rows separately. To check your installation, run `claude plugin details vflow@vflow`. `vflow-board` was added after that measurement, so this table does not include it.
 
 ## First five minutes
 

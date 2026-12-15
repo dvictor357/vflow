@@ -15,7 +15,7 @@ const HOME = process.env.VFLOW_HOME || os.homedir();
 const STATE_DIR = process.env.VFLOW_STATE_DIR || path.join(HOME, '.local', 'state', 'vflow');
 const STATE_FILE = path.join(STATE_DIR, 'state.json');
 const USER_CFG = path.join(process.env.XDG_CONFIG_HOME || path.join(HOME, '.config'), 'vflow', 'config.json');
-const VERSION = '2.0.0';
+const VERSION = '2.1.0';
 
 const args = process.argv.slice(2);
 const cmd = args[0] && args[0] !== '-h' && !args[0].startsWith('--') ? args.shift() : 'status';

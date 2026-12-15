@@ -1,7 +1,7 @@
 {
   "name": "vflow",
   "displayName": "vflow",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Blueprint-first engineering process: approval gates, independent fresh-context review, QA with a fix-loop cap, release gate, and toggleable enforcement.",
   "author": {
     "name": "Lux Veritas Aeternum"

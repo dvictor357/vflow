@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.0
+
+- Add `vflow-board` for a shared sprint tracker: GitHub Projects, and GitLab issue boards with milestones and labels where Projects does not exist.
+
 ## 2.0.0
 
 - Package Agentic Engineering SOP v2 as vflow with six shared skills, an independent reviewer, and Claude Code, Codex, and Grok manifests.

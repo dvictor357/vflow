@@ -100,6 +100,8 @@ One shared `skills/` tree. Each skill is `skills/<name>/SKILL.md` with YAML fron
 
 Route in `vflow-mode`: `vflow-blueprint` → build → `vflow-review` → `vflow-qa` → `vflow-deploy` (only if the Owner asks) → `vflow-retro`.
 
+`vflow-board` was added after this 2.0.0 design. It is not one of the six skills above. Use it when several agents share a sprint, on GitHub Projects or a GitLab issue board.
+
 ## 4. Keep vs drop
 
 **Keep (rebrand, do not redesign):** the 9-rule SOP core; all six skills' behavior; reviewer contract (artifacts only, fresh session, not weaker than the Engineer, effort at least high); QA 3-loop cap; deploy skill that only prepares; toggleable enforcement; dry-run CLI; per-repo git hooks (never global); Codex rules (deploy / publish / `git push` = `forbidden`; `gh pr create` = `prompt`); all `enforce.*` toggles ON and `options.codex_sandbox_network_off` OFF; model rank `haiku < sonnet < opus` plus a separate GPT-6.2 family list (Sol, Astra) for OMP; backup-on-apply and uninstall symmetry, with explicitly selected hook repos remembered until uninstall; sandboxed `tests/smoke.sh` (temp HOME); secret/network guard; OMP snippet that is never auto-written into OMP's config; example profile only.
